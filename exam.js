@@ -15,7 +15,7 @@ const EXAM = (() => {
   };
   const ja = s => s.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日');
   // 設定の画面の説明
-  const note = (own, t) => { const e = pick(own, t); return e.kind === 'own' ? `自分で選んだ日付（${ja(e.date)}）です。この日が過ぎると、自動に戻ります。<button class="tx" data-act="examAuto">自動に戻す</button>` : `次の試験の初日（${ja(e.date)}）を、自動で選んでいます。${e.kind === 'plan' ? '国税審議会の予定の日付です。' : '予定がまだ出ていないので、仮の日付です。'}`; };
+  const note = (own, t) => { const e = pick(own, t); if(own && num(own) < t && own !== e.date) return `選んだ日付（${ja(own)}）は過ぎているので、次の試験の初日（${ja(e.date)}）を使います。`; return e.kind === 'own' ? `自分で選んだ日付（${ja(e.date)}）です。この日が過ぎると、自動に戻ります。<button class="tx" data-act="examAuto">自動に戻す</button>` : `次の試験の初日（${ja(e.date)}）を、自動で選んでいます。${e.kind === 'plan' ? '国税審議会の予定の日付です。' : '予定がまだ出ていないので、仮の日付です。'}`; };
   // ホームの案内
   const home = (own, t) => { const e = pick(own, t); return e.left > 0 ? `試験日まで、あと${e.left}日${e.kind === 'temp' ? '（仮の日付）' : ''}` : e.left === 0 && e.kind === 'own' ? '今日は試験日です。' : '試験の期間中です。'; };
   return { pick, note, home };

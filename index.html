@@ -10,8 +10,8 @@
 <title>財務諸表論</title>
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=fe468db323">
-<link rel="stylesheet" href="ans.css?v=c9fdc3201f">
+<link rel="stylesheet" href="app.css?v=94f0eab069">
+<link rel="stylesheet" href="ans.css?v=520f353685">
 <script>try{var k=(JSON.parse(localStorage.getItem('zaimu'))||{}).look}catch(e){}
 try{var t=parseFloat(localStorage.getItem('bjTextScale'));if(t>=.85&&t<=1.8&&t!==1)document.documentElement.style.fontSize=t*100+'%'}catch(e){}
 document.documentElement.dataset.look=k==='a'||k==='b'?k:matchMedia('(prefers-color-scheme:dark)').matches?'b':'a'</script>
@@ -23,54 +23,55 @@ document.documentElement.dataset.look=k==='a'||k==='b'?k:matchMedia('(prefers-co
 <div id="side">
 <div id="act" hidden></div>
 <div id="den" role="group" aria-label="電卓" hidden><div>
-<div class="top"><div class="lcd"><span id="dm"></span><output id="dv">0</output></div><button class="btn" data-act="put">答えに入れる</button><button class="btn sub" data-act="pclose">閉じる</button></div>
+<div class="exl"><span id="dm"></span><span id="dx" aria-label="打った式"><span></span></span></div>
+<div class="top"><div class="lcd"><output id="dv">0</output></div><button class="btn" data-act="put">答えに入れる</button><button class="btn sub" data-act="pclose">閉じる</button></div>
 <div class="keys"><button data-act="key:MRC" aria-label="メモリーを呼び出す。続けて押すと消す" class="fn">MRC</button><button data-act="key:M−" aria-label="メモリーから引く" class="fn">M−</button><button data-act="key:M＋" aria-label="メモリーに足す" class="fn">M＋</button><button data-act="key:GT" aria-label="総合計" class="fn">GT</button><button data-act="key:税抜" class="fn">税抜</button><button data-act="key:税込" class="fn">税込</button><button data-act="key:7">7</button><button data-act="key:8">8</button><button data-act="key:9">9</button><button data-act="key:÷" aria-label="割る" class="op">÷</button><button data-act="key:%" aria-label="パーセント" class="fn">%</button><button data-act="key:√" aria-label="平方根" class="fn">√</button><button data-act="key:4">4</button><button data-act="key:5">5</button><button data-act="key:6">6</button><button data-act="key:×" aria-label="掛ける" class="op">×</button><button data-act="key:←" aria-label="1文字消す" class="fn">←</button><button data-act="key:±" aria-label="プラスとマイナスを入れかえる" class="fn">±</button><button data-act="key:1">1</button><button data-act="key:2">2</button><button data-act="key:3">3</button><button data-act="key:−" aria-label="引く" class="op">−</button><button data-act="key:C" aria-label="今の数字を消す" class="fn">C</button><button data-act="key:AC" aria-label="全部消す" class="fn">AC</button><button data-act="key:0">0</button><button data-act="key:00">00</button><button data-act="key:.">.</button><button data-act="key:＋" aria-label="足す" class="op">＋</button><button data-act="key:＝" aria-label="計算する" class="op">＝</button><button data-act="key:端数" aria-label="端数処理を切りかえる" class="fn">端数</button></div>
 </div></div>
 <div id="pal" role="group" aria-labelledby="ph" hidden><div><div class="hd"><h2 id="ph"></h2><button class="btn sub" data-act="clr">行を消す</button><button class="btn sub" data-act="pclose">閉じる</button></div><div class="ps"></div></div></div>
 </div>
 <nav aria-label="メニュー"><div><a href="#/home">ホーム</a><a href="#/learn">覚える</a><a href="#/solve">解く</a><a href="#/log">記録</a></div></nav>
 <dialog id="sheet" aria-labelledby="sh1"><div class="grab"><i></i><h2 id="sh1" tabindex="-1">設定</h2><button class="pill" data-act="shut">閉じる</button></div><div class="sb"></div></dialog>
-<script src="mk.js?v=bcb2fca7e0"></script>
+<script src="mk.js?v=a9475efd0e"></script>
 <script src="data/base.js?v=27301033e8"></script>
-<script src="data/intro.js?v=4ab4450d48"></script>
-<script src="data/gainen.js?v=ed8678d2d6"></script>
-<script src="data/keisan.js?v=851decb20d"></script>
-<script src="data/saiken.js?v=243264671b"></script>
-<script src="data/tana.js?v=5b7ce6971e"></script>
-<script src="data/kotei.js?v=a8b7595e08"></script>
-<script src="data/shueki.js?v=4964a126a3"></script>
-<script src="data/shoken.js?v=9182149b94"></script>
-<script src="data/genson.js?v=a4a2171387"></script>
-<script src="data/lease.js?v=d9286388e7"></script>
-<script src="data/kenkyu.js?v=3109f69988"></script>
-<script src="data/hikiate.js?v=28b9be652f"></script>
-<script src="data/junshisan.js?v=dc15066a1a"></script>
-<script src="data/zeikin.js?v=d24a4c686d"></script>
-<script src="data/gaika.js?v=17cf440344"></script>
-<script src="data/henko.js?v=767b744e67"></script>
-<script src="data/ketsugo.js?v=b8ecb1cf8d"></script>
+<script src="data/intro.js?v=d78ce60096"></script>
+<script src="data/gainen.js?v=facce3e8f3"></script>
+<script src="data/keisan.js?v=4f69b66a31"></script>
+<script src="data/saiken.js?v=52a7b539e5"></script>
+<script src="data/tana.js?v=264f9e1d03"></script>
+<script src="data/kotei.js?v=73ee645110"></script>
+<script src="data/shueki.js?v=2ff2398a21"></script>
+<script src="data/shoken.js?v=c09d1fc0c6"></script>
+<script src="data/genson.js?v=7f3fca8c2c"></script>
+<script src="data/lease.js?v=aec620ae55"></script>
+<script src="data/kenkyu.js?v=646c44e855"></script>
+<script src="data/hikiate.js?v=2d65bc9acb"></script>
+<script src="data/junshisan.js?v=fe25b0ee9c"></script>
+<script src="data/zeikin.js?v=41e67a945e"></script>
+<script src="data/gaika.js?v=8a1c3c4363"></script>
+<script src="data/henko.js?v=d60a0bdb6d"></script>
+<script src="data/ketsugo.js?v=a7c43d6668"></script>
 <script src="data/renketsu.js?v=817313820f"></script>
-<script src="data/k76s.js?v=bda73eadeb"></script>
-<script src="data/k76.js?v=b24cb2f28d"></script>
-<script src="data/k75.js?v=0f596cedf2"></script>
-<script src="data/k74.js?v=53a8a6ca8d"></script>
-<script src="data/k73.js?v=7fecceef59"></script>
-<script src="data/k72.js?v=b6a850d91a"></script>
-<script src="data/k71.js?v=70a18b23f4"></script>
-<script src="data/k70.js?v=4bfcee81eb"></script>
-<script src="data/k69.js?v=c36986fa2d"></script>
-<script src="data/m1.js?v=d285be9189"></script>
-<script src="data/m2.js?v=be24456554"></script>
-<script src="data/m3.js?v=91a17be476"></script>
-<script src="exam.js?v=3d94f8423e"></script>
+<script src="data/k76s.js?v=2d218b050e"></script>
+<script src="data/k76.js?v=73672e2de1"></script>
+<script src="data/k75.js?v=91a1786064"></script>
+<script src="data/k74.js?v=c1f7b3597d"></script>
+<script src="data/k73.js?v=e7b41dc254"></script>
+<script src="data/k72.js?v=1769aed664"></script>
+<script src="data/k71.js?v=f10e7c9487"></script>
+<script src="data/k70.js?v=bb592dcbb8"></script>
+<script src="data/k69.js?v=bf63e07b7f"></script>
+<script src="data/m1.js?v=a5a5c0a19b"></script>
+<script src="data/m2.js?v=c2e9c88abf"></script>
+<script src="data/m3.js?v=e778052f30"></script>
+<script src="exam.js?v=1e6aa3fb21"></script>
 <script src="pace.js?v=7cdc3386e3"></script>
-<script src="den.js?v=8e32a6694c"></script>
+<script src="den.js?v=3fd2524b3f"></script>
 <script src="doc.js?v=fe99a71180"></script>
 <script src="grade.js?v=12bb6ce498"></script>
-<script src="ans.js?v=40607a00c3"></script>
+<script src="ans.js?v=6fd8a0b240"></script>
 <script src="srs.js?v=ed306227b8"></script>
 <script src="clk.js?v=c5d44a0572"></script>
 <script src="toc.js?v=60dee4e38a"></script>
-<script src="app.js?v=f0ce8bf7be"></script>
+<script src="app.js?v=009ad52202"></script>
 </body>
 </html>
