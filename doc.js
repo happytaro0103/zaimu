@@ -4,7 +4,7 @@
 // 2. 分野の全体の根拠：DATA.f[分野].src = [ '法令名と条文番号（自動でリンクになる）や、リンクのない慣行の説明', ['文書の名前', 住所, [['第14項 債権の額', 場所], …]], … ]。要点の終わりに「根拠にしたもの」として出す。
 'use strict';
 const Doc = (() => {
-  const NO = '(?:第\\d+章)?\\d+(?:の\\d+)*(?:-\\d+)*(?![\\d年月日人円回件％%万億か])(?:\\(\\d+\\)[ア-コ]?)*(?:なお書)?', made = new Map();
+  const NO = '(?:第\\d+章)?\\d+(?:の\\d+)*(?:\\(\\d+\\)(?=-))?(?:-\\d+(?:の\\d+)*)*(?![\\d年月日人円回件％%万億か])(?:\\(\\d+\\)[ア-コ]?)*(?:なお書)?', made = new Map();
   const a = (url, at, text) => `<a href="${url}${at == null ? '' : typeof at === 'number' ? '#page=' + at : at}" target="_blank" rel="noopener">${text}${typeof at === 'number' ? `（${at}ページ）` : ''}</a>`;
   const re = docs => { if(!made.has(docs)){ let r = null; const names = Object.keys(docs || {}).filter(k => docs[k].at).sort((x, y) => y.length - x.length); try{ if(names.length) r = new RegExp(`(?<![\\p{sc=Han}])(${names.join('|')})(${NO}(?:[・、〜]${NO})*)`, 'gu'); }catch(e){} made.set(docs, r); } return made.get(docs); };   // 前の文字を見る書き方が使えない古い iPhone では、リンクを付けずに動かす
   // 「2の1(3)イ」は、(3) の場所があればそこ、なければ「2の1」の場所
