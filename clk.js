@@ -18,7 +18,7 @@ const Clk = (() => {
   const leave = from => { if(!card1()) spot[from] = M.scrollTop; };
   function move(){ if(!o.get() || o.ours()){ N.hidden = true; return; } look = false; if(runs()){ turn(false); say(); } else N.hidden = true; }
   const waits = id => { const c = o.get(); return !!c && c.id === id && !c.end && !!left() && !look; };
-  const back = (on, draw) => { look = true; if(on) turn(true); draw(); M.scrollTop = spot[location.hash.slice(2)] || 0; face(); };
+  const back = (on, draw) => { look = true; if(on) turn(true); draw(); M.scrollTop = spot[(history.state || {}).h] || 0; face(); };
   function face(){
     const c = o.get(), l = left(), on = !!c && !o.busy() && !card1() && o.ours(); B.hidden = !on; if(!on){ was = ''; return; }
     const s = !l ? 'over' : c.end ? 'run' : 'off', [w, b, i] = B.children; if(s !== was){ was = s; B.className = 'pill ' + s; B.disabled = !l; w.textContent = { over: '', run: '残り', off: '停止' }[s]; i.innerHTML = { over: '', run: STOP, off: GO }[s]; B.setAttribute('aria-live', s === 'over' ? 'polite' : 'off'); }

@@ -1,5 +1,5 @@
 // 学習アプリの画面と動き。科目の名前や文は、data/base.js の DATA.sub と、data/ の中身から出す。ここには、科目だけの文を書かない。
-// 画面は住所の # の後ろで決まる（#/home など）。学習記録は localStorage の DATA.sub.key に入れる。
+// 今の画面（home など）は、住所ではなく履歴の中（history.state.h）に覚える。画面を切りかえても、住所は変えない（ポーカーなどと同じ。変えると、iPhone の Safari が別の住所と見て、タブのアイコンを親ページの H に戻す）。学習記録は localStorage の DATA.sub.key に入れる。
 'use strict';
 (() => {
 const SUB = DATA.sub, KEY = SUB.key, APP = KEY, NAME = SUB.name, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], V = $('#v');
@@ -303,7 +303,9 @@ const TAB = { home: 'home', review: 'home', set: 'home', howto: 'home', about: '
 const UP = { review: 'home', set: 'home', howto: 'set', about: 'set', intro: 'learn', points: 'learn', point: 'points', days: 'log', misses: 'log', fields: 'log', field: 'fields', units: 'solve', sets: 'solve', sogo: 'sets', kakos: 'solve', kako: 'kakos' };
 const tabOf = (k, a) => k === 'units' && a === 'k' ? 'learn' : TAB[k];   // 暗記カードだけは「覚える」の中
 let I = null, cur = '', moved = false, slide = 0, keep = {}, resume = false; const pos = {}, trail = [], calm = matchMedia('(prefers-reduced-motion:reduce)');   // keep: 下のメニューごとの、途中の練習。ほかのメニューから戻ったときに続きを出す。{ h:画面, trail:戻る先を覚えるための、通った順 }
-const go = h => { if(location.hash === '#/' + h) draw(true); else location.hash = '#/' + h; }, live = () => cur === 'run' && run && run.i < run.ids.length;
+// 画面のリンクを新しいタブで開いたときなど、住所の # の後ろに画面があれば、履歴に移して住所から消す
+const at = () => { if(/^#\//.test(location.hash)) history.replaceState({ h: location.hash.slice(2) }, '', location.pathname + location.search); return history.state && history.state.h || 'home'; };
+const go = h => { if(at() === h) draw(true); else { history.pushState({ h }, ''); draw(); } }, live = () => cur === 'run' && run && run.i < run.ids.length;
 /* 要点を1項目ずつ読み、読んだらすぐ、その項目の問題に答える。D.p は points と同じ並びの [[問い, 選択肢（1つ目が正解）, 理由]]。R：n 今の項目、i 何問目か（null は本文）、ng 間違えた問題（最後にもう一度出す）、got 初めに答えたときの正誤、ord 選択肢の並び、pick 選んだもの。S.rd[分野] は、続きから始めるための [終えた項目の数, '項目-問題'（間違えたもの）, …] */
 let R = null; const askR = () => R.n < DATA.f[R.f].p.length ? DATA.f[R.f].p[R.n][R.i] : DATA.f[R.f].p[R.ng[0][0]][R.ng[0][1]], ordR = () => { R.pick = null; R.ord = shuffle(askR()[1].map((_, i) => i)); };
 function pointStep(f, D, k){ if(!R || R.f !== f) { const [n, ...w] = S.rd[f] || [0], got = {}; D.p.slice(0, n).forEach((q, i) => q.forEach((_, j) => { got[i + '-' + j] = !w.includes(i + '-' + j); })); R = { f, n, i: null, ng: w.map(x => x.split('-').map(Number)), got }; if(n >= D.points.length && w.length) ordR(); }
@@ -318,9 +320,9 @@ function pointStep(f, D, k){ if(!R || R.f !== f) { const [n, ...w] = S.rd[f] || 
 let mid = false; const spotAt = h => (parse(get(KEY + 'Spot')) || {})[h] || 0, markSpot = () => { if(!cur || cur === 'run') return; const o = parse(get(KEY + 'Spot')) || {}, y = mid ? Math.round($('#main').scrollTop) : 0; if((o[cur] || 0) === y) return; if(y) o[cur] = y; else delete o[cur]; put(KEY + 'Spot', JSON.stringify(o)); }, offSpot = l => { const o = parse(get(KEY + 'Spot')) || {}; l.forEach(h => delete o[h]); put(KEY + 'Spot', JSON.stringify(o)); };
 function draw(top){
   if($('#sheet').open) $('#sheet').close();
-  let h = location.hash.replace(/^#\//, '') || 'home', [k, a, b] = h.split('/'); if(k !== 'set') fitExam();
+  let h = at(), [k, a, b] = h.split('/'); if(k !== 'set') fitExam();
   if(k === 'sogo' && cur !== h && trail.at(-1) !== h && !resume){ const o = S.sets[a]; if(o && o.b && o.z && o.z.f && o.z.d < today()) delete o.b; }   // 前の日に「構成だけ」を終えた問題は、「答案を書く」から始める
-  let r = Object.hasOwn(P, k) ? P[k](a, b) : null; if(!r){ h = k = 'home'; r = P.home(); history.replaceState(null, '', '#/home'); }
+  let r = Object.hasOwn(P, k) ? P[k](a, b) : null; if(!r){ h = k = 'home'; r = P.home(); history.replaceState({ h }, ''); }
   if(cur && cur !== h){ pos[cur] = $('#main').scrollTop; if(trail.at(-1) !== h){ if(trail.at(-2) === h) trail.pop(); else trail.push(h); } } else if(!trail.length) trail.push(h);
   markSpot(); Clk.leave(cur); const same = cur === h, back = !same && !top && pos[h] && moved === 'back', y = $('#main').scrollTop; cur = h; Clk.move();
   $('#ttl').textContent = r[0]; if(k === 'home') $('#ttl').innerHTML = `<a href="../zeirishi/">税理士試験</a> / <span>${esc(r[0])}</span>`;   // 科目の一覧へ戻る道
@@ -507,10 +509,11 @@ const A = {
 document.addEventListener('click', e => {
   const i = e.target.closest(':is(#v,#ab) label.in input'); if(i && !i.disabled) return aim(i);
   const a = e.target.closest('nav a'), o = a && keep[a.hash.slice(2)]; if(o && !a.hasAttribute('aria-current')){ e.preventDefault(); resume = true; return go(o.h); }   // 下のメニューを押し間違えても、元のメニューを押せば続きに戻る
+  const l = e.target.closest('a[href^="#/"]'); if(l && !(e.ctrlKey || e.metaKey || e.shiftKey)){ e.preventDefault(); const h = l.hash.slice(2); if(at() !== h) go(h); return; }   // 画面のリンク。住所を変えずに開く
   const b = e.target.closest('button'); if(!b || b.disabled) return;
   // 「戻る」は、ブラウザの履歴を使わない（読み込み直した後や、アプリの中の画面で開いたときに、思った画面へ戻れないため）
   if(b.id === 'back' && cur.startsWith('point/') && R && R.i != null && R.n < DATA.f[R.f].p.length) return A.pback();   // 要点の問題を解いている間は、その項目の本文へ戻る
-  if(b.id === 'back'){ const k = cur.split('/')[0], to = trail.length > 1 ? trail.at(-2) : k === 'run' && run ? run.home : /^units\/\w\//.test(cur) ? cur.slice(0, 7) : k === 'units' ? tabOf(k, cur.split('/')[1]) : MOCK.some(y => cur === 'kako/' + y.id) ? 'sets' : UP[k] || 'home'; trail.pop(); if(trail.at(-1) !== to) trail.push(to); if(location.hash !== '#/' + to) moved = 'back'; return go(to); }
+  if(b.id === 'back'){ const k = cur.split('/')[0], to = trail.length > 1 ? trail.at(-2) : k === 'run' && run ? run.home : /^units\/\w\//.test(cur) ? cur.slice(0, 7) : k === 'units' ? tabOf(k, cur.split('/')[1]) : MOCK.some(y => cur === 'kako/' + y.id) ? 'sets' : UP[k] || 'home'; trail.pop(); if(trail.at(-1) !== to) trail.push(to); if(at() !== to) moved = 'back'; return go(to); }
   if(b.id === 'gear') return live() ? openSheet() : go('set');
   const [f, ...x] = (b.dataset.act || '').split(':'); if(Object.hasOwn(A, f)) A[f](x.join(':'), b);
 });
@@ -540,7 +543,7 @@ document.addEventListener('pointerdown', e => { holdEnd(); held = false; const b
 document.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if(b && !held) stepOwn(b.dataset.step); held = false; });
 document.addEventListener('contextmenu', e => { if(e.target.closest('[data-step]')) e.preventDefault(); });
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', look);
-addEventListener('hashchange', () => draw());
+addEventListener('popstate', () => draw());
 // ほかのタブで記録が変わったときと、日付が変わったとき。保存できていない間は、読み直さない
 function sync(){ if(!saveOk){ save(); if(!saveOk) return; } load(); look(); const now = today() + JSON.stringify(S), same = now === seen; seen = now; if(!same && !live() && !cur.startsWith('intro') && $('#den').hidden && !incoming && !($('#paste') || {}).value && !(document.activeElement || {}).dataset?.own && !(document.activeElement || {}).dataset?.w && (document.activeElement || {}).id !== 'memo') redraw(); faceT(); }
 addEventListener('storage', e => { if(e.key === KEY) sync(); else if(e.key === 'bjTextScale') look(); });
