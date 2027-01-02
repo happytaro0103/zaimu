@@ -161,7 +161,7 @@ const stopped = () => { const on = btn('goon', `このまま続ける<small>残�
 const turn = () => { SRS.turn(run, getI); run.q = null; halt(); };
 // 直前の記録を1つだけ取り消す。「難しい・簡単」への変更と「前の評価を直す」で、記録し直すため
 function unmark(){ const z = run.snap, d = S.days[z.dk]; if(z.o) S.items[z.id] = z.o; else delete S.items[z.id]; if(d){ d.m -= z.m; if(!z.same){ d.c--; if(z.g) d.k--; tally(d, z.o, z.g, z.dk, -1); } if(d.c < 1 && !d.p) delete S.days[z.dk]; } run.good = z.good; run.ng = z.ng; run.ids = z.ids; run.snap = null; run.last = 0; }
-const canFix = () => run.snap && run.snap.i === run.i - 1 && by(UNITS, run.snap.id).kind === 'k' && !run.q.open;   // 暗記カードの評価を押し間違えたとき、1つ前だけ直せる
+const canFix = () => run.snap && run.snap.i === run.i - 1 && by(UNITS, run.snap.id).kind === 'k' && !run.q.open;   // 暗記カードの評価を押し間違えたとき、1つ前だけ直せる。カードの下に置く（上に置くと、答えを開いて行が消えたときに、カードが上へ動くため）
 const REV = { review: ['今日の復習', () => near(due(), false), o => (o.at > Date.now() ? 20 : o.l ? 10 : 0) + o.due / 1e6], miss: ['間違えた問題', () => near(missed(), false), o => (o.l ? 10 : 0) + (o.d === today() ? 1 : 0)], wait: ['確認待ちの問題', () => near(waiting(), false), o => (o.d === today() ? 1e6 : 0) + o.due] };
 const startReview = (k, more) => { const [t, f, w] = REV[k]; start(shuffle(more && k !== 'review' ? later(f()) : f()).sort((x, y) => w(S.items[x.id]) - w(S.items[y.id])).slice(0, ART).map(x => x.id), t, 'review', 'home', k); };
 // まとめて解く。まだのもの → 前回できなかったもの → 残り の順に10問。まだのものは、やさしい順（並べてある順）に出す。f が空なら全分野から。このときは、まだのものも混ぜて、いろいろな分野から出す
@@ -233,7 +233,7 @@ run(){
   const head = `<p class="m qh"><span>${fname(u.field)}</span><span>${esc(q.t)}</span><span>残り${SRS.rest(run, getI)}問</span><span>正解${run.good}</span>${t ? '<span>もう一度</span>' : ''}</p>`, late = run.T && run.T.over ? '<p class="m">時間を過ぎたので、「難しい」として記録しました。</p>' : '', feel = ok => ok && run.snap && run.snap.i === run.i ? SRS.again(run.snap.o, q.id, run.snap.g) : '';
   if(q.kind === 'k'){
     let hi = 0; const hole = (t, c) => { const on = q.open || (q.bl || []).includes(hi++); return `<button class="blank${c}${on ? ' open' : ''}" data-act="peek"${on ? '' : ' aria-label="空欄。押すと答えが見えます"'}>${t}</button>`; }, bare = t => esc(t.replace(/\{\{|\}\}/g, ''));
-    return [run.title, seg('隠し方', [['full:', '空欄だけ隠す', !S.full], ['full:1', '全部隠す', S.full]]) + head + (canFix() ? '<p class="fix"><button class="tx" data-act="fix">前の評価を直す</button></p>' : '') + `<div class="card"><h3>${esc(q.t)}</h3>${q.lead ? `<p>${q.open ? rich(q.lead) : esc(q.lead)}</p>` : ''}<ol>${q.items.map(t => `<li>${S.full ? hole(bare(t), ' full') : esc(t).replace(/\{\{(.+?)\}\}/g, (_, w) => hole(w, ''))}</li>`).join('')}</ol><p class="m">${S.full ? `全部で${q.items.length}項目です。声に出すか、頭の中で言ってから、押して確かめてください。` : q.open ? '' : '空欄を押すと、答えが見えます。'}</p></div>${q.open ? `<p><a class="go" href="#/point/${u.field}">要点を読む</a></p>` : ''}`,
+    return [run.title, seg('隠し方', [['full:', '空欄だけ隠す', !S.full], ['full:1', '全部隠す', S.full]]) + head + `<div class="card"><h3>${esc(q.t)}</h3>${q.lead ? `<p>${q.open ? rich(q.lead) : esc(q.lead)}</p>` : ''}<ol>${q.items.map(t => `<li>${S.full ? hole(bare(t), ' full') : esc(t).replace(/\{\{(.+?)\}\}/g, (_, w) => hole(w, ''))}</li>`).join('')}</ol><p class="m">${S.full ? `全部で${q.items.length}項目です。声に出すか、頭の中で言ってから、押して確かめてください。` : q.open ? '' : '空欄を押すと、答えが見えます。'}</p></div>${q.open ? `<p><a class="go" href="#/point/${u.field}">要点を読む</a></p>` : canFix() ? '<p class="fix"><button class="tx" data-act="fix">前の評価を直す</button></p>' : ''}`,
       q.open ? `<h2>思い出せましたか</h2>${run.T && run.T.over ? '<p class="m">時間を過ぎたので、「難しい」までで記録します。</p>' : ''}${SRS.rate(S.items[q.id], q.id, run.T && run.T.over ? .5 : 2)}` : btn('open', 'すべての答えを見る')];
   }
   if(q.kind === 'q'){
@@ -246,7 +246,7 @@ run(){
       q.done ? `<div class="row">${btn('again', '数値を変えて解く', 1)}${nx}</div>` : `<div class="row">${q.h ? btn('see', '答えを見る', 1) : btn('hint', 'ヒント', 1)}${btn('none', '仕訳なし', 1)}${btn('chk', '答え合わせ')}</div>`];
   }
   const s = q.steps[q.k], end = q.k + 1 === q.steps.length;
-  const facts = `<div class="card"><p>${esc(q.intro)}</p><table>${q.facts.map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${esc(b).replace(/[△\d,]+円/g, '<span class="nw">$&</span>')}</td></tr>`).join('')}</table></div>`, nth = `第${q.k + 1}段階（全${q.steps.length}段階）`;
+  const facts = `<div class="card"><p>${esc(q.intro)}</p><table>${q.facts.map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${esc(b).replace(/[△\d,]+(?:千|百万)?円/g, '<span class="nw">$&</span>')}</td></tr>`).join('')}</table></div>`, nth = `第${q.k + 1}段階（全${q.steps.length}段階）`;
   const step = `<h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${s[2].map(([t, v, u], i) => `<label class="in"><span>${esc(t)}</span><input type="text" inputmode="none" readonly value="${q.shown ? n3(v) : q.v[i] || ''}"${q.shown ? ' disabled' : ''}>${u || '円'}</label>`).join('')}<div id="ex" aria-live="polite">${q.shown ? `<p class="res${q.shown === '答え' ? '' : ' ok-t'}">${q.shown}</p>${end && !q.miss ? late : ''}<p>${rf(esc(s[3]))}</p>${end ? `<p><a class="go" href="#/point/${u.field}">要点を読む</a></p>` + plan1() + feel(!q.miss && !late) : ''}` : ''}</div>`;
   return [run.title, head + facts + (q.shown ? `<div class="card" id="step"><p class="m">${nth}</p>${step}</div>` : ''),
     !q.shown ? `<div class="row">${btn('cs', '答えを見る', 1)}${btn('cc', '答え合わせ')}</div>` : end ? `<div class="row">${btn('again', '数値を変えて解く', 1)}${nx}</div>` : btn('cn', '次の段階へ'), '',
@@ -450,7 +450,7 @@ const A = {
   // 暗記カード・一問一答
   full(v){ S.full = !!v; save(); run.q.open = run.q.done = false; run.q.bl = []; redraw(); },
   // 空欄を1つずつ開く。もう一度押すと隠す。全部開いたら、評価へ進む
-  peek(_, b){ if(b.classList.toggle('open')) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', '空欄。押すと答えが見えます'); if(run.q.open) return; run.q.bl = $$('.blank').flatMap((x, i) => x.classList.contains('open') ? [i] : []); keepRun(); if(!$('.blank:not(.open)')) A.open(); }, open(){ stopT(); run.q.open = run.q.done = true; redraw(); focusOn('#act h2'); },
+  peek(_, b){ if(b.classList.toggle('open')) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', '空欄。押すと答えが見えます'); if(run.q.open) return; run.q.bl = $$('.blank').flatMap((x, i) => x.classList.contains('open') ? [i] : []); keepRun(); if(!$('.blank:not(.open)')) A.open(); }, open(){ stopT(); const m = $('#main'), y = m.scrollTop; run.q.open = run.q.done = true; redraw(); if(m.scrollTop < y){ V.insertAdjacentHTML('beforeend', `<div style="height:${Math.ceil(y - m.scrollTop)}px"></div>`); m.scrollTop = y; } focusOn('#act h2'); },
   rate(g){ if(!run.q.open) return; result(run.T && run.T.over ? Math.min(g, .5) : +g); if(run.snap) run.snap.T = run.T; turn(); draw(true); },
   fix(){ if(!canFix()) return; const z = run.snap; unmark(); save(); run.i = z.i; newQ(); run.T = z.T; run.q.open = run.q.done = true; draw(true); focusOn('#act h2'); },
   ans(i){ const q = run.q; if(q.pick != null) return; q.pick = +i; q.good = +i === q.a; stopT(); q.done = true; result(!q.good ? 0 : run.T && run.T.over ? .5 : 1); redraw(); bottom('#ex'); focusOn('#ex .res'); },
