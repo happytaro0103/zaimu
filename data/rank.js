@@ -257,4 +257,24 @@ DATA.rank = { a: 4, b: 1, f: {
     ['', 'renq18 renq19'],   // 17 事業ごとの情報、つながりの強い相手、貸す不動産
     ['', 'renq20'],   // 18 期の途中で作る財務諸表
   ]
+},
+// 資料から計算する総合問題の、中心になる論点（1〜3個。分野の id と、要点の番号）。いちばん高い重要度を使う。文で書く総合問題は、小問ごとの暗記カードの論点から自動で決まるので、ここには書かない
+s: {
+  keis1: 'keisan3 keisan4 keisan5',
+  sais1: 'saiken2 saiken3 saiken9',
+  tans1: 'tana2 tana6 tana10',
+  kots1: 'kotei2 kotei7 kotei12',
+  shus1: 'shueki7 shueki8 shueki10',
+  shos1: 'shoken5 shoken9 shoken10',
+  gens1: 'genson5 genson11 genson13',
+  leas1: 'lease3 lease4 lease11',
+  kens1: 'kenkyu2 kenkyu8 kenkyu10',
+  hiks1: 'hikiate2 hikiate7 hikiate9',
+  juns1: 'junshisan2 junshisan3 junshisan9',
+  zeis1: 'zeikin1 zeikin5 zeikin9',
+  kwas1: 'gaika4 gaika5 gaika10',
+  hens1: 'henko5 henko8 henko9',
+  kets1: 'ketsugo4 ketsugo5 ketsugo6',
+  rens1: 'renketsu12 renketsu14 renketsu15',
+  rens2: 'renketsu1 renketsu7 renketsu8'
 } };
