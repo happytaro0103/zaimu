@@ -327,6 +327,8 @@ function draw(top){
   markSpot(); Clk.leave(cur); const same = cur === h, back = !same && !top && pos[h] && moved === 'back', y = $('#main').scrollTop; cur = h; Clk.move();
   $('#ttl').textContent = r[0]; if(k === 'home') $('#ttl').innerHTML = `<a href="../zeirishi/">税理士試験</a> / <span>${esc(r[0])}</span>`;   // 科目の一覧へ戻る道
   document.title = (k === 'home' ? '' : r[0] + '｜') + NAME; V.innerHTML = r[1]; V.className = r[3] || ''; act(r[2]); Ans.set(r[4]); document.body.classList.toggle('solve', !!r[4] || r[3] === 'ask' || live()); panel(null); tie();
+  $$('.kk td').forEach(t => { if(/^[△▲\d,]+円$/.test(t.textContent.trim())) t.classList.add('yen'); });   // 金額の「円」だけが、次の行に落ちないようにする
+  $$('.kk table:not(.wd)').forEach(t => { if(!t.offsetWidth || !t.querySelector('.yen')) return; const c = getComputedStyle(t.parentNode), em = parseFloat(getComputedStyle(t).fontSize); if(t.offsetWidth > t.parentNode.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) + .5 || [...t.querySelectorAll('td:not(.yen)')].some(e => e.textContent.trim().length > 3 && e.offsetWidth < em * 3.5)) t.classList.add('wd'); });   // それで表がはみ出すか、ほかの列が縦に割れるときは、横に動かせる表にする
   $$('.wd').forEach(t => { if(t.scrollWidth > t.clientWidth + 1){ t.classList.add('mv'); t.tabIndex = 0; t.insertAdjacentHTML('beforebegin', '<p class="m mvt">表は横に動かせます →</p>'); } }); toc();   // 目次は、案内の文を足した後の高さで、出すかを決める
   $('#back').textContent = k === 'intro' && a ? '‹ 一覧' : '‹ 戻る'; $('#back').hidden = ['home', 'learn', 'solve', 'log'].includes(k); $('#gear').hidden = k === 'set';
   const tab = k === 'run' ? run.tab : tabOf(k, a); $$('nav a').forEach(x => x.hash === '#/' + tab ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
