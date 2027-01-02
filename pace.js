@@ -6,7 +6,7 @@
 'use strict';
 const PACE = (() => {
   const SPLIT = { drill: 60, spare: 14 }, LOW = .6, MIN = 20, MANY = 20, HEAP = 60, PART = 40;
-  const ja = d => { const x = new Date(d * 864e5); return `${x.getUTCMonth() + 1}月${x.getUTCDate()}日`; };
+  const ja = d => { const x = new Date(d * 864e5); return `${x.getUTCFullYear()}年${x.getUTCMonth() + 1}月${x.getUTCDate()}日`; };
   // t:今日  left:試験まであと何日か  total:全部の問題の数  seen:1回でも解いた数  days:日ごとの記録 { 日: { n:新しく解いた数, r:日が来た復習の数, g:そのうち正解 } }
   // rv:日が来ていて、まだ解いていない復習の数（学習中のものは入れない）。days の v は、その日に解いた復習の数
   // 返すもの { cap:復習を分けるときの、今日の数（0 なら分けない）, heap:今日の初めにたまっていた復習の数, back:今日解いた復習の数, step:'learn' 覚える・'spare' 予備・'drill' 演習・'done' 全部を1回解き終えた, goal:今日の新しい問題の数, did:今日もう解いた数, rest:今日の初めに残っていた数, end:いつまでに, half:半分にしたか, many:多すぎるか }
