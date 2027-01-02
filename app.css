@@ -87,9 +87,10 @@ select,input[type=date]{font:inherit;color:var(--text);background:var(--bg);bord
 .sb{overflow-y:auto;min-height:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}.sb .card{margin-bottom:8px}
 .sec{font-size:.8125rem;font-weight:400;color:var(--muted);margin:22px 2px 6px}.it{padding:14px 0;border-bottom:1px solid var(--line)}.it:first-child{padding-top:0}.it:last-child{border:0;padding-bottom:0}.it .m{margin:6px 0 0}.it .seg{margin:0}.it+.m{margin-top:12px}
 .it .l{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}.it h3{font-weight:400}
+#exc .btn{margin:0}#exc .m{margin:8px 0 20px}
 .acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.acts .btn{width:auto;min-height:44px;margin:0;padding:7px 18px;border-radius:22px}
 .mid{text-align:center}.tx{color:var(--main);min-height:44px;padding:0 12px;font-size:.9375rem}
-details{margin-top:12px}summary{color:var(--main);min-height:44px;line-height:44px;cursor:pointer}details textarea{min-height:80px;margin-top:12px}#im:not(:empty){margin-top:16px}
+details{margin-top:12px}summary{color:var(--main);min-height:44px;line-height:44px;cursor:pointer}#im:not(:empty){margin-top:16px}
 .step{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:10px 0 0}.step button{background:var(--soft);width:50px;min-height:46px;flex:none;border:1px solid var(--main);border-radius:10px;color:var(--main);font-size:22px;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .step input{font:inherit;font-size:max(16px,min(1.05rem,22px));font-weight:700;color:var(--text);background:var(--bg);border:1px solid var(--muted);border-radius:8px;min-height:46px;flex:0 1 52px;width:52px;min-width:0;padding:4px 2px;text-align:center}.step span{flex:none;font-size:min(1rem,18px)}
 .it .rng{text-align:right}.rng:empty{display:none}
